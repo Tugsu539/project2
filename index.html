@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+  <meta charset="UTF-8">
+  <title>Michka 🎂</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Segoe UI", sans-serif;
+      background: linear-gradient(120deg, #fbc2eb, #a6c1ee);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .box {
+      background: white;
+      width: 90%;
+      max-width: 600px;
+      padding: 40px 30px;
+      border-radius: 25px;
+      text-align: center;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+      animation: fade 1s ease;
+    }
+
+    h1, h2 {
+      margin-bottom: 15px;
+    }
+
+    p {
+      line-height: 1.7;
+      font-size: 1.05em;
+    }
+
+    button {
+      border: none;
+      padding: 14px 22px;
+      margin: 10px;
+      border-radius: 30px;
+      font-size: 16px;
+      cursor: pointer;
+      background: #ff5fa2;
+      color: white;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #ff3c8d;
+      transform: scale(1.05);
+    }
+
+    .heart {
+      font-size: 45px;
+      margin-bottom: 10px;
+      animation: beat 1.2s infinite;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    audio {
+      width: 100%;
+      margin-top: 20px;
+    }
+
+    @keyframes beat {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.25); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes fade {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HOME -->
+  <div class="box" id="home">
+    <div class="heart">💖</div>
+    <h1>🎂 Төрсөн өдрийн мэнд!</h1>
+    <h2>Мичка – Төрсөн өдрийн мэнд 🎉</h2>
+    <p>Доорх товчнуудыг дараарай 👇</p>
+
+    <button onclick="showLetter()">💌 Захиа унших</button>
+    <button onclick="showMusic()">🎶 Дуу сонсох</button>
+  </div>
+
+  <!-- LETTER -->
+  <div class="box hidden" id="letter">
+    <h2>💌 Захиа</h2>
+    <p>
+      Өнөөдөр чиний төрсөн өдөр гэдгийг мэдээд, уулзаж чадахгүй ч гэсэн зүрх сэтгэлээрээ чамтай хамт байгаа гэдгээ мэдүүлэхийг хүссэн юм. Төрсөн өдрийн мэнд хүргэе! 🎉
+
+Хэдийгээр бид удаан уулзаж чадахгүй байгаа ч, миний бодол, дурсамжууд, инээд хөөрийн мөчүүд үргэлж чамтай хамт байдаг. Чамтай өнгөрүүлсэн цаг мөч бүр миний сэтгэлд үнэхээр үнэ цэнэтэй. Чиний аз жаргал, инээмсэглэл миний аз жаргал.
+
+Энэ шинэ насанд чинь мөрөөдөл бүр чинь биелж, амьдралд чинь шинэ боломжууд нээгдэж, чи хүссэн бүхэндээ хүрээсэй гэж чин сэтгэлээсээ хүсье. Удалгүй уулзаж, хоёулхан цуг инээж, хуучны дурсамжаа ярьж, шинэ дурсамж бүтээх болно гэдэгт итгэлтэй байна.
+
+Хол байж болох ч бидний нөхөрлөл, итгэл, сэтгэлийн халуун дулаан үргэлж хамт байг. Чамд хайр, аз жаргал, эрүүл энх, хамгийн сайхан бүхнийг хүсэн ерөөе.
+
+Хол байлаа ч үргэлж дотнын чинь найз,
+Tugsu guus  🌸<br><br>
+
+      🎂 Төрсөн өдрийн мэнд 🎉
+    </p>
+
+    <button onclick="goHome()">⬅ Буцах</button>
+  </div>
+
+  <!-- MUSIC -->
+  <div class="box hidden" id="music">
+    <h2>🎶 Дуу сонсох</h2>
+    <p>Чиний өдөрт зориулсан дуу 💖</p>
+
+    <!-- ДУУГАА ЭНД СОЛЬЖ БОЛНО -->
+    <audio controls>
+      <source src="song.mp3" type="audio/mpeg">
+      Таны browser audio дэмжихгүй байна.
+    </audio>
+
+    <button onclick="goHome()">⬅ Буцах</button>
+  </div>
+
+  <script>
+    function showLetter() {
+      document.getElementById("home").classList.add("hidden");
+      document.getElementById("letter").classList.remove("hidden");
+    }
+
+    function showMusic() {
+      document.getElementById("home").classList.add("hidden");
+      document.getElementById("music").classList.remove("hidden");
+    }
+
+    function goHome() {
+      document.getElementById("letter").classList.add("hidden");
+      document.getElementById("music").classList.add("hidden");
+      document.getElementById("home").classList.remove("hidden");
+    }
+  </script>
+
+</body>
+</html>
